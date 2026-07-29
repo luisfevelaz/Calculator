@@ -1,0 +1,88 @@
+-------- For Mockup --------
+model: gpt-5.6 sol
+
+prompt: 
+
+Create a mockup of a web-based calculator with a dark theme. The number buttons should be gray, while the **=** and **C** (Clear)buttons should use a darker color.  **.**, **()**, **%** **+**, **-**, **x** and division buttons must use a darker color than the numbers, but clearer than the **=** button. Do not include a x^y button. All text should be white.
+The calculator should support addition, subtraction, multiplication, division, percentages, exponentiation, and square roots. Also include parentheses and a decimal point.
+
+
+-------- For Code --------
+model: claude-5-sonnet
+
+Iteration 1:
+
+I want to create a project that renders a calculator based on the mockup in the mockup folder. The mockup is a reference to the design of the calculator.
+
+The project will have two parts:
+1. the front end calculator built using react with typescript
+2. A backend microservice that will handle the calculations.
+
+Part One: The react calculator
+
+Built a responsive react calculator that matches the mockup in the mockup folder.
+
+Create a FndButton component that will be used for all buttons
+Create a FndDisplay component that will be used for the display
+
+FndButton component:
+- It will recieve a label
+- It will recieve a size (small, medium, large)
+- It will recieve a color
+- It will have a hover effect
+- It will recieve an onClick function
+
+FndDisplay component:
+- It will recieve a value
+- It will have a font size based on the length of the value
+- It will have a max font size of 64px
+- It will have a min font size of 32px
+
+The structure of the general layout will be:
+- A main container that places the calculator in the center of the page
+- A display container that will hold the display
+- A button container that will hold the buttons
+- The buttons will be arranged in a grid using tailwind css
+
+The calculation will be performed by calling the backend microservice.
+The logic of calling the backend microservice will be handled by a custom hook called useCalculator.
+
+
+Part Two: The backend microservice
+
+Built a backend microservice using Go that will host an api endpoint to perform the calculations.
+Use the simplest and clean approach possible.
+the endpoint must have this path: '/api/calculate'
+
+the endpoint will recieve a string with the operation to perform, for example "2+2", "10-5", "3*4", "10/2".
+Please consider these notes:
+- The endpoint will return the result of the operation.
+- The endpoint will return an error if the operation is invalid.
+- The endpoint will return an error if the operation is division by zero.
+- The allowed operations are +, -, *, /, %, ^ (power), sqrt (square root). 
+- The numbers included in the opperations can be integers or decimals.
+
+Iteration 2
+
+Part One: Frontend
+
+Include a button to clear the last inputed value.
+Place the ** = ** button next to the clear last inputed value button.
+
+
+Part Two: Backend
+
+The % operator is not working as expected if the value is like this one (2%), in that case the result must be 0.02
+and also if the string has additional values, that section 
+
+Iteration 3
+
+Part One: Frontend
+
+Install React Testing Library and create an App.test.tsx file to test the App component.
+Add complex operations like (2*3)^3+(sqrt(81)) in your tests.
+
+Part Two: Backend
+
+Add unit tests for the backend microservice including comprehensive test cases for all operations.
+Add complex operations like (2*3)^3+(sqrt(81)) in your tests.
